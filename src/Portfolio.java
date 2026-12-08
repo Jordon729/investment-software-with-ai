@@ -46,6 +46,17 @@ public class Portfolio {
     public double getCash(){
         return this.cash;
     }
+
+    public void sell(String isin, int quantity){
+        for (Holding i: assets){
+            if (isin.equals(i.getAsset().getIsin()) && i.getQuantity() > quantity){
+                i.changeQuantity(-1 * quantity);
+                this.cash += quantity * i.getAsset().getCurrentPrice();
+                return;
+            }
+        }
+        throw new RuntimeException("Asset not found");
+    }
 }
 
 
