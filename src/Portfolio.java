@@ -4,11 +4,13 @@ public class Portfolio {
     final String name;
     private double cash;
     private final ArrayList<Holding> assets;
+    private final ArrayList<Transaction> transactions;
 
-    public Portfolio(String n){
-        assets = new ArrayList<>();
-        this.name = n;
+    public Portfolio(String name){
+        this.assets = new ArrayList<>();
+        this.name = name;
         this.cash = 0;
+        this.transactions = new ArrayList<>();
     }
 
     public void addHolding(Holding h){
@@ -24,6 +26,15 @@ public class Portfolio {
 
 
     }
+
+    public void addTransaction(Transaction transaction){
+        this.transactions.add(transaction);
+    }
+
+    public ArrayList<Transaction> getTransactions(){
+        return this.transactions;
+    }
+
     public void changeCash(double increase){
         this.cash += increase;
     }

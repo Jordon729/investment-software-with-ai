@@ -2,10 +2,10 @@ public class Stock extends Asset {
     final private String ticker;
     final private String sector;
 
-    public Stock(String n, double p, String t, String sec, String isin){
-        super(p, n, isin);
-        this.ticker = t;
-        this.sector = sec;
+    public Stock(String name, double price, String ticker, String sector, String isin){
+        super(price, name, isin);
+        this.ticker = ticker;
+        this.sector = sector;
     }
 
     public String getTicker(){

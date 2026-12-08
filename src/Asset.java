@@ -1,10 +1,10 @@
 public abstract class Asset {
     final private String name;
     private double currentPrice;
-    private String isin;
-    public Asset(double p, String n, String isin){
-        this.currentPrice = p;
-        this.name = n;
+    final private String isin;
+    public Asset(double price, String name, String isin){
+        this.currentPrice = price;
+        this.name = name;
         this.isin = isin;
     }
     void setCurrentPrice(double p) {

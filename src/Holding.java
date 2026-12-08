@@ -1,9 +1,9 @@
 public class Holding {
     private int quantity;
     final private Asset asset;
-    public Holding(int q, Asset s){
-        this.quantity = q;
-        this.asset = s;
+    public Holding(int quantity, Asset asset){
+        this.quantity = quantity;
+        this.asset = asset;
     }
     public int getQuantity(){
         return this.quantity;
