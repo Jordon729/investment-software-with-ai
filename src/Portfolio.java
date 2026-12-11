@@ -49,13 +49,33 @@ public class Portfolio {
 
     public void sell(String isin, int quantity){
         for (Holding i: assets){
-            if (isin.equals(i.getAsset().getIsin()) && i.getQuantity() > quantity){
+            if (quantity > 0 && isin.equals(i.getAsset().getIsin()) && i.getQuantity() >= quantity){
                 i.changeQuantity(-1 * quantity);
                 this.cash += quantity * i.getAsset().getCurrentPrice();
+                if (i.getQuantity() == 0){
+                    assets.remove(i);
+                }
                 return;
             }
         }
-        throw new RuntimeException("Asset not found");
+        throw new RuntimeException("Asset not found or negative quantity");
+    }
+    public double[] getTotalValues(){
+        double sum = 0;
+        double bondSum = 0;
+        double stockSum = 0;
+        for (Holding i: assets){
+            double ival = i.getQuantity() * i.getAsset().getCurrentPrice();
+            sum += ival;
+            if (i.getAsset() instanceof Stock){
+                stockSum += ival;
+            }
+            else {
+                bondSum += ival;
+            }
+        }
+        sum += this.cash;
+        return new double[] {sum, bondSum, stockSum};
     }
 }
 

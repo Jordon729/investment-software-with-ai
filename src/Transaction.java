@@ -3,12 +3,17 @@ import java.time.LocalDateTime;
 public class Transaction {
     private final LocalDateTime date;
     private final double price;
-    private final String content;
+    private final String name;
+    private final String type;
+    private final int quantity;
 
-    public Transaction(LocalDateTime date, double price, String content){
+
+    public Transaction(LocalDateTime date, double price, int quantity, String type, String name){
         this.date = date;
         this.price = price;
-        this.content = content;
+        this.type = type;
+        this.name = name;
+        this.quantity = quantity;
     }
 
     public LocalDateTime getDate() {
@@ -17,7 +22,13 @@ public class Transaction {
     public double getPrice(){
         return price;
     }
-    public String getContent(){
-        return content;
+    public String getType(){
+        return type;
+    }
+    public int getQuantity(){
+        return quantity;
+    }
+    public String getName(){
+        return name;
     }
 }
