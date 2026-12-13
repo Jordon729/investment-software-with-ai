@@ -8,7 +8,27 @@ import com.twelvedata.client.model.GetTimeSeries200Response;
 import com.twelvedata.client.model.IntervalEnum;
 
 public class Main {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws Exception{
+        ApiClient client = Twelvedata.newApiClient("9dd0ac876df64de8830ebc534b092b83");
+        MarketDataApi api = new MarketDataApi(client);
+
+        GetTimeSeries200Response response = api.getTimeSeries(
+            APIGetTimeSeriesRequest.newBuilder()
+                    .interval(IntervalEnum._1H)
+                    .symbol("AAPL")
+                    .outputsize(5L)
+                    .build()
+        );
+        System.out.println(response.getValues());
+        System.out.println("hello");
+        System.out.println(response);
+    }
+}
+
+
+
+
+/*
         Portfolio jordon = new Portfolio("jordon");
         jordon.changeCash(100);
         System.out.println(jordon.getCash());
@@ -29,22 +49,4 @@ public class Main {
         for (Holding i: holdings){
             System.out.println(Integer.toString(i.getQuantity()) + i.getAsset().getName());
         }
-        ApiClient client = Twelvedata.newApiClient("9dd0ac876df64de8830ebc534b092b83"); // defaults to System.getenv("TWELVEDATA_API_KEY")
-        MarketDataApi api = new MarketDataApi(client);
-
-        try {
-            GetTimeSeries200Response response = api.getTimeSeries(
-                    APIGetTimeSeriesRequest.newBuilder()
-                            .interval(IntervalEnum._1DAY)
-                            .symbol("AAPL")
-                            .outputsize(5L)
-                            .build()
-            );
-            System.out.println(response);
-        } catch (TwelvedataApiException e) {
-            System.out.println("API error [" + e.getStatusCode() + "]: " + e.getMessage());
-        } catch (Exception e) {
-            System.out.println("Unexpected error: " + e);
-        }
-    }
-}
+        */

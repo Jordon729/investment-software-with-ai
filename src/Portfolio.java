@@ -1,3 +1,4 @@
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 
 public class Portfolio {
@@ -26,7 +27,18 @@ public class Portfolio {
 
 
     }
-
+    public Boolean checkrefreshvalue(Asset a){
+        LocalDateTime twohrsago = LocalDateTime.now().minusHours(2);
+        if (a.getLastaccessed().isBefore(twohrsago)){
+            return true;
+        }
+        else{
+            return false;
+        }
+    }
+    public void refreshvalue(Asset a){
+        // make it update value from api.
+    }
     public void addTransaction(Transaction transaction){
         this.transactions.add(transaction);
     }
