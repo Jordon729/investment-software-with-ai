@@ -1,3 +1,8 @@
+import com.twelvedata.client.ApiClient;
+import com.twelvedata.client.ApiException;
+import com.twelvedata.client.Twelvedata;
+import com.twelvedata.client.api.MarketDataApi;
+
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 
@@ -27,18 +32,6 @@ public class Portfolio {
 
 
     }
-    public Boolean checkrefreshvalue(Asset a){
-        LocalDateTime twohrsago = LocalDateTime.now().minusHours(2);
-        if (a.getLastaccessed().isBefore(twohrsago)){
-            return true;
-        }
-        else{
-            return false;
-        }
-    }
-    public void refreshvalue(Asset a){
-        // make it update value from api.
-    }
     public void addTransaction(Transaction transaction){
         this.transactions.add(transaction);
     }
@@ -59,9 +52,10 @@ public class Portfolio {
         return this.cash;
     }
 
-    public void sell(String isin, int quantity){
+    public void sell(String isin, int quantity, MarketDataService m) throws ApiException {
         for (Holding i: assets){
             if (quantity > 0 && isin.equals(i.getAsset().getIsin()) && i.getQuantity() >= quantity){
+                m.refreshvalue(i.getAsset());
                 i.changeQuantity(-1 * quantity);
                 this.cash += quantity * i.getAsset().getCurrentPrice();
                 if (i.getQuantity() == 0){

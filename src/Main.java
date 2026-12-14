@@ -9,19 +9,20 @@ import com.twelvedata.client.model.IntervalEnum;
 
 public class Main {
     public static void main(String[] args) throws Exception{
-        ApiClient client = Twelvedata.newApiClient("9dd0ac876df64de8830ebc534b092b83");
-        MarketDataApi api = new MarketDataApi(client);
-
-        GetTimeSeries200Response response = api.getTimeSeries(
-            APIGetTimeSeriesRequest.newBuilder()
-                    .interval(IntervalEnum._1H)
-                    .symbol("AAPL")
-                    .outputsize(5L)
-                    .build()
-        );
-        System.out.println(response.getValues());
-        System.out.println("hello");
-        System.out.println(response);
+        IO.println("hello");
+        Portfolio x = new Portfolio("Jordon");
+        MarketDataService marketDataService = new MarketDataService();
+        x.addHolding(new Holding(2, new Stock("Apple",
+                null, "AAPL", "Technology", "US0378331005")));
+        for(Holding i: x.getAssets()){
+            if (marketDataService.checkrefreshvalue(i.getAsset())){
+                marketDataService.refreshvalue(i.getAsset());
+                IO.println(i.getAsset().getCurrentPrice());
+            }
+        }
+        x.sell("US0378331005", 2, marketDataService);
+        IO.println(x.getCash());
+        // make the sqlite database so we can use just the name to get all the data like ticker and isin etc.
     }
 }
 
