@@ -1,7 +1,9 @@
+import java.util.ArrayList;
+
 public class Account {
-    String username;
-    String password;
-    Portfolio[] portfolios;
+    private String username;
+    private String password;
+    ArrayList<Portfolio> portfolios;
 
     public Account(String username, String password){
         this.password = password;

@@ -15,11 +15,8 @@ public class Main {
         x.addHolding(new Holding(2, new Stock("Apple",
                 null, "AAPL", "Technology", "US0378331005")));
         for(Holding i: x.getAssets()){
-            if (marketDataService.checkrefreshvalue(i.getAsset())){
-                marketDataService.refreshvalue(i.getAsset());
-                IO.println(i.getAsset().getCurrentPrice());
+            marketDataService.refreshvalue(i.getAsset());
             }
-        }
         x.sell("US0378331005", 2, marketDataService);
         IO.println(x.getCash());
         // make the sqlite database so we can use just the name to get all the data like ticker and isin etc.

@@ -19,7 +19,7 @@ public abstract class Asset {
         this.currentPrice = p;
         this.lastaccessed = LocalDateTime.now();
     }
-    String getIsin(){
+    public String getIsin(){
         return this.isin;
     }
     public String getName(){

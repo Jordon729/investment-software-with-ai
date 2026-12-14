@@ -19,7 +19,7 @@ public class MarketDataService {
         }
     }
     public Boolean checkrefreshvalue(Asset a) {
-        LocalDateTime twohrsago = LocalDateTime.now().minusHours(1);
+        LocalDateTime twohrsago = LocalDateTime.now().minusHours(2);
         if (a.getCurrentPrice() == null) {
             return true;
         }

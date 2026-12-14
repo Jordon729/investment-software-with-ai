@@ -41,6 +41,9 @@ public class Portfolio {
     }
 
     public void changeCash(double increase){
+        if (this.cash + increase < 0){
+            throw new RuntimeException("cant have negative cash");
+        }
         this.cash += increase;
     }
 
@@ -58,6 +61,8 @@ public class Portfolio {
                 m.refreshvalue(i.getAsset());
                 i.changeQuantity(-1 * quantity);
                 this.cash += quantity * i.getAsset().getCurrentPrice();
+                this.transactions.add(new Transaction(LocalDateTime.now(), quantity * i.getAsset().getCurrentPrice(),
+                        quantity, "sell", i.getAsset().getName()));
                 if (i.getQuantity() == 0){
                     assets.remove(i);
                 }
@@ -66,11 +71,12 @@ public class Portfolio {
         }
         throw new RuntimeException("Asset not found or negative quantity");
     }
-    public double[] getTotalValues(){
+    public double[] getTotalValues(MarketDataService marketDataService) throws ApiException {
         double sum = 0;
         double bondSum = 0;
         double stockSum = 0;
         for (Holding i: assets){
+            marketDataService.refreshvalue(i.getAsset());
             double ival = i.getQuantity() * i.getAsset().getCurrentPrice();
             sum += ival;
             if (i.getAsset() instanceof Stock){
