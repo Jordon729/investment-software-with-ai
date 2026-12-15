@@ -2,6 +2,7 @@ import java.nio.charset.StandardCharsets;
 import java.security.SecureRandom;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Scanner;
 
 import org.bouncycastle.crypto.params.Argon2Parameters;
 import org.bouncycastle.crypto.generators.Argon2BytesGenerator;
@@ -11,12 +12,6 @@ public class Account {
     private String password;
     ArrayList<Portfolio> portfolios;
 
-    public byte[] generateSalt16Byte() {
-        SecureRandom secureRandom = new SecureRandom();
-        byte[] salt = new byte[16];
-        secureRandom.nextBytes(salt);
-        return salt;
-    }
     public Account(String username, String password){
         this.password = password;
         this.username = username;
@@ -24,6 +19,14 @@ public class Account {
 
         // if password hashed found in database and username matches then fetch portfolios
         // set up api for accessing data
+    }
+    public Account(){
+        Scanner scanner = new Scanner(System.in);  // Create a Scanner object
+        System.out.println("Enter username");
+        this.username = scanner.next();
+        System.out.println("Enter password");
+        this.password = scanner.next();
+
     }
     public byte[][] hash(String password){
         byte[] salt = generateSalt16Byte();
@@ -39,7 +42,10 @@ public class Account {
         int x = generate.generateBytes(password.getBytes(StandardCharsets.UTF_8), result, 0, result.length);
         return new byte[][]{result, salt};
     }
-    public void createAccount(){
-        IO.println("do later");
+    public byte[] generateSalt16Byte() {
+        SecureRandom secureRandom = new SecureRandom();
+        byte[] salt = new byte[16];
+        secureRandom.nextBytes(salt);
+        return salt;
     }
 }

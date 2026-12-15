@@ -22,6 +22,7 @@ dependencies {
     testImplementation("org.junit.jupiter:junit-jupiter")
     implementation("com.twelvedata:twelvedata-java:1.0.11")
     implementation("org.bouncycastle:bcprov-jdk18on:1.87")
+    implementation("org.xerial:sqlite-jdbc:3.55.0.0")
 }
 
 tasks.test {
